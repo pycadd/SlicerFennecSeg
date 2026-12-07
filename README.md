@@ -1,11 +1,9 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/fennec-mark-dark.svg">
-    <img src="docs/fennec-mark-light.svg" alt="Fennec logo" width="88">
+    <source media="(prefers-color-scheme: dark)" srcset="docs/fennecseg-slicer-lockup-dark.svg">
+    <img src="docs/fennecseg-slicer-lockup-light.svg" alt="FennecSeg for 3D Slicer" width="568">
   </picture>
 </p>
-
-# FennecSeg for 3D Slicer
 
 A 3D Slicer extension that segments CT scans with the compact [FennecSeg](https://github.com/pycadd/FennecSeg)
 models: abdominal organs, lungs and heart, vessels, vertebrae, ribs, large bones and muscles. Each model takes
