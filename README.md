@@ -20,7 +20,11 @@ about one second per scan on an NVIDIA GPU.
 | `muscles10` | gluteus maximus, medius and minimus, deep back muscles, iliopsoas |
 | `limbs28` (premium) | arm, hand, leg and foot bones; needs access to its gated Hugging Face repository |
 
-Benchmarks and the paper: see the [FennecSeg repository](https://github.com/pycadd/FennecSeg).
+Benchmarks: see the [FennecSeg repository](https://github.com/pycadd/FennecSeg). Paper: Mokhtari et al.,
+*FennecSeg: Compact CT Segmentation Models that Match TotalSegmentator at a Fraction of the Compute*,
+[arXiv:2611.38223](https://arxiv.org/abs/2611.38223).
+
+<p align="center"><img src="Screenshot01.png" alt="FennecSeg in 3D Slicer: seven models on one CT, shown in the slice views and in 3D" width="100%"></p>
 
 ## Install
 
@@ -28,7 +32,7 @@ Until FennecSeg is listed in Slicer's Extensions Manager:
 
 1. In Slicer, open **View > Extensions Manager**, install **PyTorch**, and restart Slicer.
 2. Download this repository (**Code > Download ZIP** on GitHub) and unzip it.
-3. Open **Edit > Application Settings > Modules**, add the inner `FennecSeg` folder (the one that contains
+3. Open **Edit > Application Settings > Modules** (**Slicer > Settings** on macOS), add the inner `FennecSeg` folder (the one that contains
    `FennecSeg.py`) to **Additional module paths**, and restart Slicer.
 
 The module then appears under **Segmentation > FennecSeg**.
