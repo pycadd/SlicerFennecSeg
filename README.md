@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/fennec-mark-dark.svg">
+    <img src="docs/fennec-mark-light.svg" alt="Fennec logo" width="88">
+  </picture>
+</p>
+
 # FennecSeg for 3D Slicer
 
 A 3D Slicer extension that segments CT scans with the compact [FennecSeg](https://github.com/pycadd/FennecSeg)
