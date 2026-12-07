@@ -35,6 +35,18 @@ Premium models: request access on the model's Hugging Face page, then paste a Hu
 
 Slicer 5.10 and later (Python 3.12). The extension is pure Python; it is tested on the current stable release.
 
+| computer | runs on | abdomen14, one abdominal CT (whole run in Slicer) |
+|---|---|---|
+| Windows/Linux, NVIDIA GPU | CUDA | not measured in Slicer yet |
+| Windows, CPU | CPU | 20–45 s |
+| Mac with Apple silicon, native Slicer (Preview 5.13+) | Apple GPU (MPS) | 5.5 s |
+| Mac with Apple silicon, native Slicer, CPU | CPU | 23–38 s |
+| Mac with Apple silicon, Slicer 5.12 (Intel build under Rosetta) | CPU only | 42–44 s |
+
+On a Mac, **Automatic** uses the Apple GPU when Slicer is a native Apple silicon build. Slicer 5.12 for macOS
+is an Intel build; under Rosetta PyTorch is limited to version 2.2 and the Apple GPU cannot be used, so the module
+runs on the CPU and says so in its log.
+
 ## Licence
 
 Apache License 2.0, © 2026 PYCAD. The free model weights are Apache-2.0; premium model weights are licensed

@@ -18,6 +18,20 @@ def say(msg):
     print(msg, flush=True)
 
 
+def rosetta():
+    """True when this Python is an Intel build running translated on an Apple Silicon Mac. (The native Slicer
+    Preview still starts Python through an Intel launcher, so the process check alone is not enough.)"""
+    import platform
+    if sys.platform != "darwin" or platform.machine() != "x86_64":
+        return False
+    import subprocess
+    try:
+        return subprocess.run(["sysctl", "-n", "sysctl.proc_translated"], capture_output=True,
+                              text=True).stdout.strip() == "1"
+    except OSError:
+        return False
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--input", required=True)
@@ -31,12 +45,20 @@ def main():
     import torch
     import fennecseg
 
+    ros = rosetta()  # PyTorch reports MPS there, but the Python process crashes when it is used
+    mps = not ros and getattr(torch.backends, "mps", None) is not None and torch.backends.mps.is_available()
     dev = a.device
     if dev == "auto":
-        dev = "cuda" if torch.cuda.is_available() else "cpu"
+        dev = "cuda" if torch.cuda.is_available() else "mps" if mps else "cpu"
     if dev == "cuda" and not torch.cuda.is_available():
         sys.exit("FennecSeg: a GPU (CUDA) was requested but PyTorch sees none; choose CPU or Automatic")
-    where = torch.cuda.get_device_name(0) if dev == "cuda" else "CPU"
+    if dev == "mps" and not mps:
+        sys.exit("FennecSeg: the Apple GPU (MPS) was requested but PyTorch sees none; choose CPU or Automatic"
+                 + (". This Slicer is an Intel build running under Rosetta, where the Apple GPU cannot be used;"
+                    " a native Apple Silicon Slicer build is needed" if ros else ""))
+    where = {"cuda": lambda: torch.cuda.get_device_name(0), "mps": lambda: "Apple GPU (MPS)"}.get(dev, lambda: "CPU")()
+    if dev == "cpu" and ros:
+        where += " (Intel Slicer under Rosetta: slower, and no Apple GPU; a native Apple Silicon Slicer is faster)"
     say(f"fennecseg {fennecseg.__version__}, PyTorch {torch.__version__}, running on {where}")
 
     out = Path(a.out_dir)
@@ -67,6 +89,8 @@ def main():
         del model
         if dev == "cuda":
             torch.cuda.empty_cache()
+        elif dev == "mps":
+            torch.mps.empty_cache()
     (out / "result.json").write_text(json.dumps(results, indent=1))
     say("done")
 

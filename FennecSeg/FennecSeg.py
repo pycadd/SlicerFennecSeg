@@ -153,6 +153,7 @@ class FennecSegWidget(ScriptedLoadableModuleWidget):
         self.deviceCombo = qt.QComboBox()
         self.deviceCombo.addItem("Automatic (GPU if available)", "auto")
         self.deviceCombo.addItem("GPU (NVIDIA CUDA)", "cuda")
+        self.deviceCombo.addItem("Apple GPU (Mac, MPS)", "mps")
         self.deviceCombo.addItem("CPU (slower)", "cpu")
         form.addRow("Run on:", self.deviceCombo)
 
@@ -281,13 +282,30 @@ class FennecSegLogic(ScriptedLoadableModuleLogic):
         have = self.installedFennecSegVersion()
         if have is None or upgrade or have != FENNECSEG_VERSION:
             self.log(f"Installing the fennecseg library {FENNECSEG_VERSION}...")
-            slicer.util.pip_install(["huggingface_hub>=0.23", FENNECSEG_URL] + (["--force-reinstall", "--no-deps"]
-                                                                                 if have and upgrade else []))
+            keep = self.keepInstalledConstraints()  # never move PyTorch or numpy (old PyTorch builds need numpy 1)
+            slicer.util.pip_install(["huggingface_hub>=0.23", FENNECSEG_URL, "-c", keep]
+                                    + (["--force-reinstall", "--no-deps"] if have and upgrade else []))
             if have and upgrade:  # dependencies of a newer library version, without touching PyTorch
                 slicer.util.pip_install(["huggingface_hub>=0.23", "nibabel", "SimpleITK", "safetensors", "scipy",
-                                         "dynamic_network_architectures==0.4.4"])
+                                         "dynamic_network_architectures==0.4.4", "-c", keep])
             self.log(f"fennecseg {self.installedFennecSegVersion()} installed.")
         return True
+
+    @staticmethod
+    def keepInstalledConstraints():
+        """A pip constraints file pinning the installed torch and numpy, so installing fennecseg cannot replace
+        them (e.g. Intel Macs only get PyTorch 2.2, which fails with numpy 2)."""
+        from importlib.metadata import PackageNotFoundError, version
+        pins = []
+        for pkg in ("torch", "numpy"):
+            try:
+                pins.append(f"{pkg}=={version(pkg)}")
+            except PackageNotFoundError:
+                pass
+        path = os.path.join(slicer.app.temporaryPath, "fennecseg-constraints.txt")
+        with open(path, "w") as f:
+            f.write("\n".join(pins) + "\n")
+        return path
 
     # -- segmentation ------------------------------------------------------------------------------------------
 
