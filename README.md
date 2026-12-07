@@ -22,6 +22,17 @@ about one second per scan on an NVIDIA GPU.
 
 Benchmarks and the paper: see the [FennecSeg repository](https://github.com/pycadd/FennecSeg).
 
+## Install
+
+Until FennecSeg is listed in Slicer's Extensions Manager:
+
+1. In Slicer, open **View > Extensions Manager**, install **PyTorch**, and restart Slicer.
+2. Download this repository (**Code > Download ZIP** on GitHub) and unzip it.
+3. Open **Edit > Application Settings > Modules**, add the inner `FennecSeg` folder (the one that contains
+   `FennecSeg.py`) to **Additional module paths**, and restart Slicer.
+
+The module then appears under **Segmentation > FennecSeg**.
+
 ## Use
 
 1. Load a CT (File > Add Data, DICOM module, or Sample Data).
