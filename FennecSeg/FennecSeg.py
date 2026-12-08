@@ -13,9 +13,9 @@ from slicer.ScriptedLoadableModule import (ScriptedLoadableModule, ScriptedLoada
 
 # The fennecseg library, pinned to a commit of the public repository (Apache-2.0). Installed into Slicer's Python
 # on first use, after PyTorch (from the PyTorch extension, which picks the build that matches this computer's GPU).
-FENNECSEG_COMMIT = "f95d7388900ba471e00a50163fbc2809900eb2da"
+FENNECSEG_COMMIT = "834dfce7fc1ad1e4e293724c403d9fe6fc2b2395"
 FENNECSEG_URL = f"https://github.com/pycadd/FennecSeg/archive/{FENNECSEG_COMMIT}.zip"
-FENNECSEG_VERSION = "0.2.0"
+FENNECSEG_VERSION = "0.2.1"
 
 # Released models. Premium models need access to their gated Hugging Face repository (request it on the model
 # page, then paste a Hugging Face access token below or log in once with `hf auth login`).
@@ -30,6 +30,8 @@ MODELS = [
     ("ribs26", "Ribs", "24 ribs, sternum, costal cartilages", False),
     ("skeleton11", "Large bones", "skull, humeri, scapulae, clavicles, femurs, hip bones", False),
     ("muscles10", "Muscles", "gluteus maximus, medius and minimus, deep back muscles, iliopsoas", False),
+    ("organs9", "Brain, spinal cord, gut and pelvis", "brain, spinal cord, thyroid, small bowel, colon, urinary bladder, "
+                                                       "prostate, kidney cysts", False),
     ("limbs28", "Arms, hands, legs and feet", "humeri, scapulae, femurs, radii, ulnae, carpals, metacarpals, fingers, "
                                               "patellae, tibiae, fibulae, tarsals, metatarsals, toes", True),
 ]
@@ -57,6 +59,9 @@ COLORS = {
     "gluteus_medius_right": "#5fb3e8", "gluteus_minimus_left": "#f2d16b", "gluteus_minimus_right": "#7fe0d0",
     "autochthon_left": "#e08fbf", "autochthon_right": "#c98fe0", "iliopsoas_left": "#9fd96b",
     "iliopsoas_right": "#4fc3b0",
+    "brain": "#c9a0dc", "spinal_cord": "#f2d16b", "thyroid_gland": "#e0313b", "small_bowel": "#e7b07a",
+    "colon": "#d9786b", "urinary_bladder": "#f5d94e", "prostate": "#5fb3e8", "kidney_cyst_left": "#7fe0d0",
+    "kidney_cyst_right": "#7fe0d0",
 }
 PALETTE = ["#e8615a", "#f0a35e", "#f2d16b", "#9fd96b", "#4fc3b0", "#5fb3e8", "#6b8fd9", "#c98fe0", "#e08fbf",
            "#d9786b", "#e9dcc0", "#7d9bf0", "#5fae3e", "#f5d94e"]
@@ -99,7 +104,7 @@ class FennecSeg(ScriptedLoadableModule):
         self.parent.contributors = ["PYCAD"]
         self.parent.helpText = (
             "Segments CT scans with the compact FennecSeg models: abdominal organs, lungs and heart, vessels, "
-            "vertebrae, ribs, large bones and muscles. Each model takes about one second per scan on an NVIDIA GPU, "
+            "vertebrae, ribs, large bones, muscles, brain, spinal cord, bowel and pelvic organs. Each model takes about one second per scan on an NVIDIA GPU, "
             "longer on the CPU.<br>"
             "On first use the module installs PyTorch (through the PyTorch extension) and the fennecseg library, "
             "and each model is downloaded once from "

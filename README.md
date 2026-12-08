@@ -6,7 +6,8 @@
 </p>
 
 A 3D Slicer extension that segments CT scans with the compact [FennecSeg](https://github.com/pycadd/FennecSeg)
-models: abdominal organs, lungs and heart, vessels, vertebrae, ribs, large bones and muscles. Each model takes
+models: abdominal organs, lungs and heart, vessels, vertebrae, ribs, large bones, muscles, brain, spinal cord,
+bowel and pelvic organs. Each model takes
 about one second per scan on an NVIDIA GPU.
 
 | model | structures |
@@ -18,6 +19,7 @@ about one second per scan on an NVIDIA GPU.
 | `ribs26` | 24 ribs, sternum, costal cartilages |
 | `skeleton11` | skull, humeri, scapulae, clavicles, femurs, hip bones |
 | `muscles10` | gluteus maximus, medius and minimus, deep back muscles, iliopsoas |
+| `organs9` | brain, spinal cord, thyroid, small bowel, colon, urinary bladder, prostate, kidney cysts |
 | `limbs28` (premium) | arm, hand, leg and foot bones; needs access to its gated Hugging Face repository |
 
 Benchmarks: see the [FennecSeg repository](https://github.com/pycadd/FennecSeg). Paper: Mokhtari et al.,
